@@ -1,0 +1,27 @@
+name: Deploy to Seoul Server
+
+# 1. 触发开关：当有代码 push 到 main 分支时，立刻执行！
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  deploy:
+    # 2. 召唤环境：向 GitHub 申请一台最新的 Ubuntu 虚拟机作为机器人
+    runs-on: ubuntu-latest
+
+    steps:
+      # 3. 动作一：让机器人把我们推上来的代码拉取到它的肚子里
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      # 4. 动作二：化身无情快递员，把代码强行塞进首尔大厦的抽屉里
+      - name: Copy HTML to Server
+        uses: appleboy/scp-action@master
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: root
+          password: ${{ secrets.SERVER_PASSWORD }}
+          source: "index.html"           # 要空投的文件
+          target: "/data/mysite/"        # 首尔服务器上的 Nginx 抽屉地址name：Deploy to Seoul Server
